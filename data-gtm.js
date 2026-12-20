@@ -30,7 +30,7 @@ import "./gtm-code.js";
 
  */
 
-function gtmPush(data) {
+export function gtmPush(data) {
   window.dataLayer = window.dataLayer || [];
   console.log(`🏷️ gtm`, data);
   window.dataLayer.push(data);
@@ -46,25 +46,37 @@ function getParams($el) {
   }
 }
 
-document.addEventListener("click", function (event) {
-  const $gtmEl = event.target.closest("[data-gtm]");
+// capture phase: runs before the element's own handlers,
+// so params reflect the state at the moment of the click (e.g. question number)
+document.addEventListener(
+  "click",
+  function (event) {
+    const $gtmEl = event.target.closest("[data-gtm]");
 
-  if ($gtmEl) {
-    const eventName = $gtmEl.dataset.gtm;
-    if (!eventName) return;
+    if ($gtmEl) {
+      const eventName = $gtmEl.dataset.gtm;
+      if (!eventName) return;
 
-    gtmPush({ event: eventName, ...getParams($gtmEl) });
-    return;
-  }
+      gtmPush({ event: eventName, ...getParams($gtmEl) });
+      return;
+    }
 
-  // fallback: any other clickable thing
-  const $clickable = event.target.closest("a, button, [role='button']");
-  if (!$clickable) return;
+    // fallback: any other clickable thing, real user clicks only
+    // (code calls .click() on question buttons when navigating)
+    if (!event.isTrusted) return;
 
-  gtmPush({
-    event: "ui_click",
-    click_text: ($clickable.textContent || "").trim().replace(/\s+/g, " ").slice(0, 60),
-    click_id: $clickable.id || undefined,
-    click_href: $clickable.getAttribute("href") || undefined,
-  });
-});
+    const $clickable = event.target.closest("a, button, [role='button']");
+    if (!$clickable) return;
+
+    gtmPush({
+      event: "ui_click",
+      click_text: ($clickable.textContent || "")
+        .trim()
+        .replace(/\s+/g, " ")
+        .slice(0, 60),
+      click_id: $clickable.id || undefined,
+      click_href: $clickable.getAttribute("href") || undefined,
+    });
+  },
+  true,
+);

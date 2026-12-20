@@ -25,6 +25,7 @@ import { CHALLENGE_HASH_PARAM, loadChallenge } from "./helpers/challenge.js";
 import "./quiz.fbq.js";
 import "./quiz.ga.js";
 import "./quiz.gtm.js";
+import { gtmPush } from "./data-gtm.js";
 
 // globals
 const patternsInRowDefault = 3;
@@ -104,6 +105,15 @@ function updateCurrentQuestionLabel({
 }) {
   _currentQuestionIndex = current;
   $currentQuestionLabel.textContent = `${current + 1}/${total}`;
+
+  // gtm: question the user is on when pressing prev/next (see data-gtm.js)
+  const gtmParams = JSON.stringify({
+    source: "quiz",
+    question_number: current + 1,
+    question_total: total,
+  });
+  $btnPrevQuestion.dataset.gtmParams = gtmParams;
+  $btnNextQuestion.dataset.gtmParams = gtmParams;
 }
 
 function updateProgressQuiz({
@@ -355,6 +365,13 @@ function generateQuiz({ seed }) {
             current: questionIndex,
           });
 
+          gtmPush({
+            event: "question_view",
+            question_number: questionIndex + 1,
+            question_total: currentQuiz.questions.length,
+            question_type: configName,
+          });
+
           if ($disableSvgCacheCheckbox.checked) {
             preventSvgCache(performance.now());
           }
@@ -522,6 +539,15 @@ function wrapAnswers({
 
       updateProgressQuiz({
         answered: answeredCount,
+      });
+
+      gtmPush({
+        event: "question_answer",
+        question_number: questionIndex + 1,
+        question_total: currentQuiz.questions.length,
+        question_type: currentQuiz.questions[questionIndex]?.configName,
+        answered_count: answeredCount,
+        time_spent_sec: (currentQuiz.questions[questionIndex]?.timeSpent ?? 0) / 10,
       });
 
       const $nextQuestion =
