@@ -366,6 +366,7 @@
         data-fbq="trackCustom"
         data-fbq-event="ShareResult"
         data-ga="share_result"
+        data-gtm="share_result"
         style="--color: #2dd67d"
       >
         <div class="flex-row align-center gap-10">
@@ -396,6 +397,7 @@
         data-fbq="trackCustom"
         data-fbq-event="ChallengeFriend"
         data-ga="challenge_friend"
+        data-gtm="challenge_friend"
       >
         <div class="flex-row align-center gap-10">
           <img
@@ -417,6 +419,7 @@
         data-fbq="trackCustom"
         data-fbq-event="TryAgain"
         data-ga="try_again"
+        data-gtm="try_again"
       >
         <div class="flex-row align-center gap-10">
           <img
@@ -439,6 +442,7 @@
         data-fbq="trackCustom"
         data-fbq-event="DownloadCertificate"
         data-ga="download_certificate"
+        data-gtm="download_certificate"
       >
         <div class="flex-row align-center gap-10">
           <img
@@ -457,7 +461,7 @@
     </section>
 
     <!-- the player's page: all runs and answers to their challenges -->
-    <a
+    <a data-gtm="open_player_page" data-gtm-params='{"source": "result"}'
       id="$playerPageLink"
       class="player-page-link flex-row align-center justify-center gap-10 p-10 radius-10"
       hidden
@@ -534,6 +538,7 @@
               data-fbq="trackCustom"
               data-fbq-event="SendFeedback"
               data-ga="send_feedback"
+              data-gtm="send_feedback"
             >
               Send feedback →
             </button>
@@ -582,7 +587,7 @@
         </div>
 
         <nav class="menu flex flex-row align-center">
-          <a class="p-10" href="./">home</a>
+          <a data-gtm="go_home" data-gtm-params='{"source": "result_footer"}' class="p-10" href="./">home</a>
           <a
             class="p-10 gap-5"
             href="https://discord.gg/wjGYzVj6Ys"
@@ -591,6 +596,8 @@
             data-fbq-params='{"source": "result_footer"}'
             data-ga="open_discord"
             data-ga-params='{"source": "result_footer"}'
+            data-gtm="open_discord"
+            data-gtm-params='{"source": "result_footer"}'
           >
             <img
               class="icon-mono"
@@ -602,7 +609,7 @@
           </a>
           <!-- shown to a signed-in admin, see helpers/admin-bar.js -->
           <span id="$adminLinks" class="admin-links" hidden></span>
-          <button class="theme-toggle" data-theme-toggle></button>
+          <button data-gtm="toggle_theme" data-gtm-params='{"source": "result_footer"}' class="theme-toggle" data-theme-toggle></button>
         </nav>
       </div>
 

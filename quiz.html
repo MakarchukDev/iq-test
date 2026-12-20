@@ -136,7 +136,7 @@
             <span> time left:</span>
             <!-- <span>remaining time:</span> -->
             <span id="$timer" class="tabular-nums">99:99</span>
-            <button id="$btnFullscreen" class="flex">
+            <button data-gtm="toggle_fullscreen" data-gtm-params='{"source": "quiz"}' id="$btnFullscreen" class="flex">
               <img
                 id="$iconFullscreenOn"
                 src="./images/icons/fullscreen.svg"
@@ -195,7 +195,7 @@
 
         <div class="navigation-controls flex-row align-center">
           <div class="btn-container" style="justify-content: right">
-            <button
+            <button data-gtm="question_prev" data-gtm-params='{"source": "quiz"}'
               id="$btnPrevQuestion"
               class="btn-nav flex-row align-center p-10 gap-5"
               hotkey="←"
@@ -216,7 +216,7 @@
             99/99
           </div>
           <div class="btn-container">
-            <button
+            <button data-gtm="question_next" data-gtm-params='{"source": "quiz"}'
               id="$btnNextQuestion"
               class="btn-nav flex-row align-center p-10 gap-5"
               hotkey="→"
@@ -238,6 +238,7 @@
           data-fbq="trackCustom"
           data-fbq-event="FinishQuizAttempt"
           data-ga="finish_quiz_attempt"
+          data-gtm="finish_quiz_attempt"
         >
           finish
         </button>
@@ -295,6 +296,8 @@
             data-fbq-params='{"source": "confirmation_popup"}'
             data-ga="quiz_finish_cancel"
             data-ga-params='{"source": "confirmation_popup"}'
+            data-gtm="quiz_finish_cancel"
+            data-gtm-params='{"source": "confirmation_popup"}'
           >
             cancel
           </button>
@@ -306,6 +309,8 @@
             data-fbq-params='{"source": "confirmation_popup"}'
             data-ga="quiz_finish_confirm"
             data-ga-params='{"source": "confirmation_popup"}'
+            data-gtm="quiz_finish_confirm"
+            data-gtm-params='{"source": "confirmation_popup"}'
           >
             confirm
           </button>
@@ -478,6 +483,8 @@
                 data-fbq-params='{"button": "btnCancelPostQuiz"}'
                 data-ga="cancel_form_quiz"
                 data-ga-params='{"button": "btnCancelPostQuiz"}'
+                data-gtm="cancel_form_quiz"
+                data-gtm-params='{"button": "btnCancelPostQuiz"}'
               >
                 cancel
               </button>
@@ -490,6 +497,8 @@
                 data-fbq-params='{"button": "submit"}'
                 data-ga="complete_registration"
                 data-ga-params='{"button": "submit"}'
+                data-gtm="complete_registration"
+                data-gtm-params='{"button": "submit"}'
               >
                 <span>send</span>
                 <span>→</span>

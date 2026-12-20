@@ -21,26 +21,50 @@ import "./gtm-code.js";
   pushes { event: "start_quiz", source: "landing_header" } to dataLayer,
   catch it in GTM with a "Custom Event" trigger
 
+  any other button / link without data-gtm is pushed as
+  { event: "ui_click", click_text, click_id, click_href }
+  so nothing is lost; give it a data-gtm to get a proper name
+
   # GTM dataLayer reference
   https://developers.google.com/tag-platform/tag-manager/datalayer
 
  */
+
+function gtmPush(data) {
+  window.dataLayer = window.dataLayer || [];
+  console.log(`🏷️ gtm`, data);
+  window.dataLayer.push(data);
+}
+
+function getParams($el) {
+  if (!$el.dataset.gtmParams) return {};
+  try {
+    return JSON.parse($el.dataset.gtmParams);
+  } catch (err) {
+    console.error("Invalid JSON in data-gtm-params", $el);
+    return {};
+  }
+}
+
 document.addEventListener("click", function (event) {
   const $gtmEl = event.target.closest("[data-gtm]");
-  if (!$gtmEl) return;
 
-  const eventName = $gtmEl.dataset.gtm;
-  if (!eventName) return;
+  if ($gtmEl) {
+    const eventName = $gtmEl.dataset.gtm;
+    if (!eventName) return;
 
-  let params = {};
-  if ($gtmEl.dataset.gtmParams) {
-    try {
-      params = JSON.parse($gtmEl.dataset.gtmParams);
-    } catch (err) {
-      console.error("Invalid JSON in data-gtm-params", $gtmEl);
-    }
+    gtmPush({ event: eventName, ...getParams($gtmEl) });
+    return;
   }
-  console.log(`🏷️ gtm`, { event: eventName }, params);
 
-  window.dataLayer.push({ event: eventName, ...params });
+  // fallback: any other clickable thing
+  const $clickable = event.target.closest("a, button, [role='button']");
+  if (!$clickable) return;
+
+  gtmPush({
+    event: "ui_click",
+    click_text: ($clickable.textContent || "").trim().replace(/\s+/g, " ").slice(0, 60),
+    click_id: $clickable.id || undefined,
+    click_href: $clickable.getAttribute("href") || undefined,
+  });
 });

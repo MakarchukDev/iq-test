@@ -70,11 +70,11 @@
           <!-- <a href="#index">home</a> -->
           <!-- <a href="#about">about</a> -->
           <!-- <a href="#pricing">pricing</a> -->
-          <a class="p-5" href="#reviews" data-translation="header-nav-reviews"
+          <a data-gtm="nav_click" data-gtm-params='{"target": "reviews", "source": "landing_header"}' class="p-5" href="#reviews" data-translation="header-nav-reviews"
             >reviews</a
           >
-          <a class="p-5" href="#faq" data-translation="header-nav-faqs">FAQs</a>
-          <a class="p-5" href="#contact" data-translation="header-nav-contact"
+          <a data-gtm="nav_click" data-gtm-params='{"target": "faq", "source": "landing_header"}' class="p-5" href="#faq" data-translation="header-nav-faqs">FAQs</a>
+          <a data-gtm="nav_click" data-gtm-params='{"target": "contact", "source": "landing_header"}' class="p-5" href="#contact" data-translation="header-nav-contact"
             >contact us</a
           >
           <a
@@ -85,6 +85,8 @@
             data-fbq-params='{"source": "landing_header"}'
             data-ga="open_discord"
             data-ga-params='{"source": "landing_header"}'
+            data-gtm="open_discord"
+            data-gtm-params='{"source": "landing_header"}'
           >
             <img
               class="icon-mono"
@@ -103,6 +105,8 @@
             data-fbq-params='{"source": "landing_header"}'
             data-ga="start_quiz"
             data-ga-params='{"source": "landing_header"}'
+            data-gtm="start_quiz"
+            data-gtm-params='{"source": "landing_header"}'
           >
             <button
               class="p-10 btn-primary"
@@ -121,7 +125,7 @@
             sign in
           </button>
 
-          <button id="$btnLangMenu" class="button-with-icon gap-10">
+          <button data-gtm="open_lang_menu" data-gtm-params='{"source": "landing"}' id="$btnLangMenu" class="button-with-icon gap-10">
             <span id="$langFlag" class="icon-emoji">🇬🇧</span>
             <span id="$langCountryCode" class="button-text">en</span>
           </button>
@@ -136,19 +140,19 @@
         <div id="$popupMenu" class="popup-menu flex-col" hidden>
           <!-- mobile nav menu -->
           <nav id="$mobileNavPopupMenuList" class="mobile-only menu flex-col">
-            <a class="p-10" href="#index" data-translation="footer-nav-home"
+            <a data-gtm="nav_click" data-gtm-params='{"target": "index", "source": "landing_mobile_menu"}' class="p-10" href="#index" data-translation="footer-nav-home"
               >home</a
             >
-            <a class="p-10" href="#stats" data-translation="header-nav-stats"
+            <a data-gtm="nav_click" data-gtm-params='{"target": "stats", "source": "landing_mobile_menu"}' class="p-10" href="#stats" data-translation="header-nav-stats"
               >Statistics</a
             >
-            <a class="p-10" href="#reviews" data-translation="header-nav-reviews"
+            <a data-gtm="nav_click" data-gtm-params='{"target": "reviews", "source": "landing_mobile_menu"}' class="p-10" href="#reviews" data-translation="header-nav-reviews"
               >reviews</a
             >
-            <a class="p-10" href="#faq" data-translation="footer-nav-faqs"
+            <a data-gtm="nav_click" data-gtm-params='{"target": "faq", "source": "landing_mobile_menu"}' class="p-10" href="#faq" data-translation="footer-nav-faqs"
               >FAQs</a
             >
-            <a
+            <a data-gtm="nav_click" data-gtm-params='{"target": "contact", "source": "landing_mobile_menu"}'
               class="p-10"
               href="#contact"
               data-translation="header-nav-contact"
@@ -163,16 +167,16 @@
         </div>
 
         <!-- also in the footer, see helpers/theme.js -->
-        <button class="theme-toggle header-theme-toggle" data-theme-toggle></button>
+        <button data-gtm="toggle_theme" data-gtm-params='{"source": "landing_header"}' class="theme-toggle header-theme-toggle" data-theme-toggle></button>
 
-        <button id="$btnBurgerMenu" class="button-with-icon mobile-only">
+        <button data-gtm="open_menu" data-gtm-params='{"source": "landing"}' id="$btnBurgerMenu" class="button-with-icon mobile-only">
           <span class="button-text px-10" data-translation="header-mobile-menu"
             >menu</span
           >
           <span class="icon-emoji">🍔</span>
         </button>
 
-        <button
+        <button data-gtm="close_menu" data-gtm-params='{"source": "landing"}'
           id="$btnLangClose"
           class="btn-cancel p-10"
           hidden
@@ -210,6 +214,8 @@
               data-fbq-params='{"source": "landing_splash"}'
               data-ga="start_quiz"
               data-ga-params='{"source": "landing_splash"}'
+              data-gtm="start_quiz"
+              data-gtm-params='{"source": "landing_splash"}'
             >
               <button
                 class="btn-primary p-20 py-10"
@@ -355,12 +361,14 @@
           data-fbq-params='{"source": "landing_reviews"}'
           data-ga="start_quiz"
           data-ga-params='{"source": "landing_reviews"}'
+          data-gtm="start_quiz"
+          data-gtm-params='{"source": "landing_reviews"}'
         >
           <button class="btn-primary p-10" data-translation="reviews-btn-test">
             take the test
           </button>
         </a>
-        <a href="./reviews.html" data-translation="reviews-all-link"
+        <a data-gtm="open_all_reviews" data-gtm-params='{"source": "landing"}' href="./reviews.html" data-translation="reviews-all-link"
           >all reviews →</a
         >
       </div>
@@ -538,6 +546,8 @@
               data-fbq-params='{"source": "landing_footer"}'
               data-ga="send_feedback"
               data-ga-params='{"source": "landing_footer"}'
+              data-gtm="send_feedback"
+              data-gtm-params='{"source": "landing_footer"}'
             >
               <span>send</span>
               <span>→</span>
@@ -555,6 +565,8 @@
           data-fbq-params='{"source": "landing_contact"}'
           data-ga="open_discord"
           data-ga-params='{"source": "landing_contact"}'
+          data-gtm="open_discord"
+          data-gtm-params='{"source": "landing_contact"}'
           data-translation="contact-join-discord"
         >
           <div class="logo-frame-discord">
@@ -593,7 +605,7 @@
         </div>
 
         <nav class="menu flex flex-row align-center">
-          <a class="p-10" href="#index" data-translation="footer-nav-home"
+          <a data-gtm="nav_click" data-gtm-params='{"target": "index", "source": "landing_footer"}' class="p-10" href="#index" data-translation="footer-nav-home"
             >home</a
           >
 
@@ -606,6 +618,8 @@
             data-fbq-params='{"source": "landing_footer"}'
             data-ga="open_discord"
             data-ga-params='{"source": "landing_footer"}'
+            data-gtm="open_discord"
+            data-gtm-params='{"source": "landing_footer"}'
           >
             <img
               class="icon-mono"
@@ -616,15 +630,15 @@
             <span> discord </span>
           </a>
 
-          <a class="p-10" href="#stats" data-translation="header-nav-stats"
+          <a data-gtm="nav_click" data-gtm-params='{"target": "stats", "source": "landing_footer"}' class="p-10" href="#stats" data-translation="header-nav-stats"
             >Statistics</a
           >
-          <a class="p-10" href="#faq" data-translation="footer-nav-faqs"
+          <a data-gtm="nav_click" data-gtm-params='{"target": "faq", "source": "landing_footer"}' class="p-10" href="#faq" data-translation="footer-nav-faqs"
             >FAQs</a
           >
           <!-- shown to a signed-in admin, see helpers/admin-bar.js -->
           <span id="$adminLinks" class="admin-links" hidden></span>
-          <button class="theme-toggle" data-theme-toggle></button>
+          <button data-gtm="toggle_theme" data-gtm-params='{"source": "landing_footer"}' class="theme-toggle" data-theme-toggle></button>
         </nav>
       </div>
 

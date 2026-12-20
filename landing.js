@@ -276,6 +276,10 @@ function createBtnLang({ countryCode }) {
   const $itemName = $resultItem.querySelector(".button-text");
   $itemName.textContent = countryCode;
 
+  // gtm: picked up by the click listener in data-gtm.js
+  $resultItem.dataset.gtm = "change_language";
+  $resultItem.dataset.gtmParams = JSON.stringify({ language: countryCode });
+
   return $resultItem;
 }
 

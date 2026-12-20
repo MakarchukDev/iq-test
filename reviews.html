@@ -15,7 +15,7 @@
       class="flex-row align-center py-10"
       style="justify-content: space-between"
     >
-      <a
+      <a data-gtm="go_home" data-gtm-params='{"source": "reviews_header"}'
         href="./index.html"
         class="flex-row align-center py-10 nowrap"
         style="color: inherit; text-decoration: none"
@@ -29,8 +29,8 @@
         </div>
       </a>
       <div class="flex-row align-center gap-10">
-        <a href="./index.html" class="button px-10 nowrap">← Back to main</a>
-        <button class="theme-toggle" data-theme-toggle></button>
+        <a data-gtm="go_home" data-gtm-params='{"source": "reviews_header"}' href="./index.html" class="button px-10 nowrap">← Back to main</a>
+        <button data-gtm="toggle_theme" data-gtm-params='{"source": "reviews_header"}' class="theme-toggle" data-theme-toggle></button>
       </div>
     </header>
 
@@ -50,6 +50,8 @@
             data-fbq-params='{"source": "reviews"}'
             data-ga="start_quiz"
             data-ga-params='{"source": "reviews"}'
+            data-gtm="start_quiz"
+            data-gtm-params='{"source": "reviews"}'
           >
             <button class="btn-primary p-10 my-10">take the test</button>
           </a>
@@ -65,11 +67,11 @@
       <hr />
       <div class="page-footer-row">
         <nav class="menu flex-row align-center">
-          <a class="p-10" href="./index.html">home</a>
+          <a data-gtm="go_home" data-gtm-params='{"source": "reviews_footer"}' class="p-10" href="./index.html">home</a>
           <!-- shown to a signed-in admin, see helpers/admin-bar.js -->
           <span id="$adminLinks" class="admin-links" hidden></span>
         </nav>
-        <button class="theme-toggle" data-theme-toggle></button>
+        <button data-gtm="toggle_theme" data-gtm-params='{"source": "reviews_footer"}' class="theme-toggle" data-theme-toggle></button>
       </div>
     </footer>
   </body>
